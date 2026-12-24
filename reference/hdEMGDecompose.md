@@ -1,10 +1,10 @@
 # Decompose HD-sEMG into motor units (PhysioHDEMG bridge)
 
 Convenience bridge that forwards to
-[`PhysioHDEMG::hdEMGDecompose()`](https://x-biosignal.r-universe.dev/PhysioHDEMG/reference/hdEMGDecompose.html)
+[`PhysioHDEMG::hdEMGDecompose()`](https://rdrr.io/pkg/PhysioHDEMG/man/hdEMGDecompose.html)
 for high-density surface EMG motor-unit decomposition by convolutive
 blind source separation. The PhysioHDEMG package must be installed. See
-[`PhysioHDEMG::hdEMGDecompose()`](https://x-biosignal.r-universe.dev/PhysioHDEMG/reference/hdEMGDecompose.html)
+[`PhysioHDEMG::hdEMGDecompose()`](https://rdrr.io/pkg/PhysioHDEMG/man/hdEMGDecompose.html)
 for the full argument list and return value.
 
 ## Usage
@@ -23,7 +23,7 @@ hdEMGDecompose(x, ...)
 - ...:
 
   Further arguments passed to
-  [`PhysioHDEMG::hdEMGDecompose()`](https://x-biosignal.r-universe.dev/PhysioHDEMG/reference/hdEMGDecompose.html).
+  [`PhysioHDEMG::hdEMGDecompose()`](https://rdrr.io/pkg/PhysioHDEMG/man/hdEMGDecompose.html).
 
 ## Value
 

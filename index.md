@@ -39,6 +39,7 @@ remotes::install_github("x-biosignal/PhysioEMG")
 library(PhysioEMG)
 
 # Generate simulated EMG with muscle bursts
+set.seed(101)
 pe <- make_emg(n_time = 5000, n_channels = 4, sr = 1000)
 
 # Detect muscle activation onsets
@@ -46,7 +47,10 @@ onsets <- emgOnsetDetect(pe, method = "hodges_bui")
 
 # Extract RMS envelope and normalize
 pe_env <- emgEnvelope(pe, method = "rms", window_ms = 50)
-pe_norm <- emgAmplitudeNormalize(pe_env, method = "peak")
+# The default assay is still the raw signal. Select the RMS envelope.
+pe_norm <- emgAmplitudeNormalize(pe_env, method = "peak", assay_name = "envelope")
+# Each channel has non-negative values and a maximum of 1.
+apply(SummarizedExperiment::assay(pe_norm, "normalized"), 2, range)
 
 # Decompose into muscle synergies
 syn <- muscleSynergy(pe, n_synergies = 3, method = "nmf")

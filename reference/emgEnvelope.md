@@ -4,7 +4,11 @@ Extracts the amplitude envelope from EMG signals using various methods.
 The RMS method computes root mean square over a sliding window. The
 Hilbert method uses the analytic signal via the Hilbert transform. The
 lowpass method rectifies the signal and applies a moving-average lowpass
-filter.
+filter. The RMS window includes the centre and both endpoints. Its
+radius is half the rounded duration in samples, rounded down. At 1000
+Hz, 50 ms thus includes 25 samples on either side of the centre. The
+window is clipped at the recording edges. A non-finite sample gives an
+NA result only for windows that contain it, in the affected channel.
 
 ## Usage
 

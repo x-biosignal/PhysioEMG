@@ -1,5 +1,24 @@
 # Changelog
 
+## PhysioEMG 0.4.3
+
+- Envelopes, fatigue windows and amplitude normalization respect
+  assay-specific sampling rates. Derived amplitudes keep the source
+  clock and software history.
+
+- [`emgAmplitudeNormalize()`](https://x-biosignal.github.io/PhysioEMG/reference/emgAmplitudeNormalize.md)
+  matches MVC and RVC references by channel label and reports invalid
+  reference amplitudes as missing. RVC windows select sample times in
+  the requested half-open interval.
+
+- Synthetic EMG bursts no longer start at index zero in short
+  recordings.
+
+- RMS envelopes now resume as soon as a missing sample leaves the
+  window. Window sums are evaluated in vectors, retaining the centred
+  inclusive window convention. Hilbert envelopes now handle one or two
+  samples.
+
 ## PhysioEMG 0.4.2
 
 ### Documentation

@@ -47,10 +47,10 @@ emgAmplitudeNormalize(
 - rvc_window:
 
   Optional window. For "rvc", a length-2 numeric `c(start, end)` in
-  seconds selecting the portion of `rvc_data` over which the mean
-  reference amplitude is computed (default: the whole reference trial).
-  For "dynamic_peak", the moving-maximum window length in seconds
-  (default: 0.5).
+  seconds (start inclusive, end exclusive) selecting the portion of
+  `rvc_data` over which the mean reference amplitude is computed
+  (default: the whole reference trial). For "dynamic_peak", the
+  moving-maximum window length in seconds (default: 0.5).
 
 - assay_name:
 
@@ -73,7 +73,12 @@ percentage-of-RVC).
 Input is assumed to be amplitude data (a rectified signal or an
 [`emgEnvelope()`](https://x-biosignal.github.io/PhysioEMG/reference/emgEnvelope.md)
 output). MVC and RVC normalization are scale-invariant to a gain applied
-to both the signal and its reference trial.
+to both the signal and its reference trial. MVC and RVC channels are
+matched by `colData` label, falling back to column names. Labels must be
+unique and match. If neither input has labels or names, channels are
+matched by position. A missing, non-finite or non-positive MVC, RVC or
+peak denominator gives a warning and missing values for the affected
+channel.
 
 ## References
 
