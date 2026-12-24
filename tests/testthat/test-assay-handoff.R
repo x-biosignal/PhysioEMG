@@ -1,0 +1,15 @@
+test_that("amplitude and fatigue use the selected clock", {
+  s <- matrix(sin(2*pi*11*(0:999)/100), ncol = 1)
+  ref <- PhysioExperiment(assays = list(raw = s), samplingRate = 100)
+  x <- PhysioExperiment(assays = list(raw = s), samplingRate = 200)
+  x <- PhysioExperiment::setAssaySamplingRate(x, "raw", 100)
+  y <- do.call(emgEnvelope, list(x, window_ms = 70))
+  expect_equal(SummarizedExperiment::assay(y, "envelope"),
+               SummarizedExperiment::assay(emgEnvelope(ref, window_ms = 70), "envelope"))
+  expect_equal(emgFatigue(x), emgFatigue(ref))
+  z <- emgAmplitudeNormalize(y, "peak", assay_name = "envelope")
+  expect_equal(unname(PhysioExperiment::assaySamplingRates(z)), rep(100, 3))
+  p <- PhysioExperiment::provenance(z)
+  expect_equal(p$activity, c("emgEnvelope", "emgAmplitudeNormalize"))
+  expect_equal(p$package, rep("PhysioEMG", 2))
+})
